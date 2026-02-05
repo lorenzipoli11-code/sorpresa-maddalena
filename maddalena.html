@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per Maddalena 🤎💍</title>
+
+<style>
+:root{
+  --pink1:#ffe6ec;
+  --pink2:#ffd1dc;
+  --pink3:#ffb3c1;
+  --brown:#a67c52;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(180deg,var(--pink1),var(--pink3));
+  color:#5a2a2a;
+  overflow-x:hidden;
+  perspective:1600px;
+}
+
+/* START */
+.start{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.start h1{
+  font-size:2.4em;
+  margin-bottom:30px;
+}
+
+.start button{
+  background:var(--brown);
+  color:white;
+  border:none;
+  padding:16px 44px;
+  border-radius:40px;
+  font-size:1.3em;
+  box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
+
+/* PAGE */
+.page{
+  display:none;
+  padding:100px 0;
+}
+
+/* PANEL 3D */
+.panel{
+  width:86%;
+  margin:120px auto;
+  padding:45px 25px;
+  background:linear-gradient(145deg,#fff0f4,#ffd6e0);
+  border-radius:30px;
+  box-shadow:
+    0 50px 80px rgba(0,0,0,.35),
+    inset 0 4px 8px rgba(255,255,255,.8);
+  transform-style:preserve-3d;
+  transform:translateZ(0) rotateX(0deg);
+  transition:transform 0.1s linear;
+  position:relative;
+}
+
+.panel::before{
+  content:"";
+  position:absolute;
+  inset:-18px;
+  background:linear-gradient(145deg,#ff9eb5,#ff6f91);
+  border-radius:36px;
+  transform:translateZ(-60px);
+  filter:blur(28px);
+  opacity:.45;
+  z-index:-1;
+}
+
+/* TEXT */
+.title{
+  font-size:2.6em;
+  text-align:center;
+}
+
+.pulse{
+  font-size:3.3em;
+  text-align:center;
+  color:#ff4d6d;
+  animation:pulse 1.5s infinite;
+  margin:15px 0;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+.text{
+  font-size:1.3em;
+  line-height:1.7;
+  text-align:center;
+}
+
+.final{
+  font-style:italic;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes float{
+  from{transform:translateY(0) scale(1);opacity:1}
+  to{transform:translateY(-120vh) scale(1.5);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="song">
+  <source src="less_than_zero.mp3" type="audio/mpeg">
+</audio>
+
+<div class="start" id="start">
+  <h1>Ho una cosa per te 🤎</h1>
+  <button onclick="start()">Cliccami 🤎</button>
+</div>
+
+<div class="page" id="page">
+
+  <div class="panel">
+    <div class="title">Maddalena 🤎💍</div>
+    <div class="pulse">TI AMO</div>
+  </div>
+
+  <div class="panel">
+    <div class="text">
+      Sei la mia piccola.<br><br>
+      Continua così, amore.<br><br>
+      Sono fiero di te.
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="text">
+      Sei fortissima.<br><br>
+      Il tuo bimbo ti ama tanto.
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="text">
+      Staremo insieme soltanto io e te.<br><br>
+      Non vedo l’ora di darti a San Valentino.
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="text final">
+      Questo è solo un piccolo assaggio 🤎💍<br><br>
+      Amore ti amerò per sempre, promesso.<br>
+      MUAH 🫶🤎🥺
+    </div>
+  </div>
+
+</div>
+
+<script>
+function start(){
+  document.getElementById("start").style.display="none";
+  document.getElementById("page").style.display="block";
+  document.getElementById("song").play();
+  setInterval(heart,350);
+}
+
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="🤎";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+
+/* SCROLL 3D EFFECT */
+const panels = document.querySelectorAll('.panel');
+
+window.addEventListener('scroll', () => {
+  const center = window.innerHeight / 2;
+
+  panels.forEach(panel => {
+    const rect = panel.getBoundingClientRect();
+    const offset = rect.top - center;
+    const rotate = offset / 40;
+    const depth = Math.max(-60, Math.min(60, -offset / 3));
+
+    panel.style.transform =
+      `translateZ(${depth}px) rotateX(${rotate}deg)`;
+  });
+});
+</script>
+
+</body>
+</html>
+
